@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>星落试炼 · Class</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+  <h1><svg viewBox="0 0 52 52" width="43" height="43" aria-hidden="true"><path d="M3 14L16 37L26 48L36 37L49 14L36 21L26 4L16 21Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 10L29 23L43 25L29 28L26 42L23 28L9 25L23 23Z" fill="currentColor"/></svg>星落试炼</h1>
+  <nav aria-label="模式"><button id="trial" aria-pressed="true">关卡挑战</button><button id="lab" aria-pressed="false">训练场</button></nav>
+  <button id="guide"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>创作指南</button>
+</div></header>
+<main>
+  <section class="arena" aria-label="战斗场景">
+    <div class="world">
+      <canvas width="1000" height="600" aria-label="月下擂台，使用键盘移动和攻击">请使用支持 Canvas 的浏览器。</canvas>
+      <div class="hud">
+        <div><b id="name"></b><span id="hp"></span><meter id="life" min="0" max="100" value="100" aria-label="生命"></meter><meter id="energy" min="0" max="100" value="100" aria-label="能量"></meter></div>
+        <time id="clock">01:00</time>
+        <div class="enemy"><b>镇月守卫</b><span id="enemyHp"></span><meter id="boss" min="0" max="360" value="360" aria-label="守卫生命"></meter></div>
+      </div>
+      <div id="veil" hidden><strong id="result"></strong><p id="summary"></p></div>
+    </div>
+    <div class="keys">
+      <span><kbd>WASD</kbd>移动</span>
+      <span><kbd>J</kbd>普攻</span>
+      <span><kbd>K</kbd><span id="skill"></span><small id="kc"></small></span>
+      <span><kbd>空格</kbd>闪避<small id="dc"></small></span>
+      <span><kbd>P</kbd>暂停</span>
+    </div>
+  </section>
+  <aside>
+    <div class="intro"><small id="chapter">第一关</small><h2 id="title">月隐关</h2>
+    <p id="task"></p></div>
+    <div class="actions"><button id="play">开始挑战</button><button id="reset" aria-label="重置本局" title="重置本局 (R)">↻</button></div>
+    <div class="stats"><div>命中次数<strong id="hits">0</strong></div><div>累计伤害<strong id="damage">0</strong></div><div>能量<strong id="power">100</strong></div></div>
+    <h3>战斗记录</h3><ol id="log"></ol>
+    <button id="evidence">开发验证 <span id="proofState">待验证</span> ›</button>
+  </aside>
+</main>
+<footer><span id="notice">按住 J 连续攻击，红圈出现后及时移开。</span><a href="tests/index.html" target="_blank" rel="noopener">规则自检 ↗</a></footer>
+<dialog id="manual">
+  <button class="close" aria-label="关闭">×</button><h2>创作指南</h2>
+  <h3>01　想一个可以看见的变化</h3>
+  <p>比如让飞刃先背向敌人，再掉头追击。请你的 AI 助手先读 AGENTS.md 和 docs/RULES.md，复述想法，确认怎么测。</p>
+  <h3>02　只在 player/ 里创作</h3>
+  <p>用 hero.js 设计 K 技能，用 hero.svg 画角色。保存后刷新本页。角色可请求发射 1 到 4 枚飞刃、回血 12 点或开盾 0.7 秒。每次耗能 40，冷却 2 秒。伤害和胜负由游戏结算。</p>
+  <h3>03　去训练场复现</h3>
+  <p>重置后只按一次 K，观察弹道和记录。再测一个不该触发的情况，确认 J 和闪避仍可用。支持用任意合法机制过关。打赢不会自动完成开发验证。</p>
+  <p>游戏需要键盘。按 R 重置，按 P 暂停。切换场地会重置本局。刷新前请保存验证记录。</p>
+</dialog>
+<dialog id="proof">
+  <button class="close" aria-label="关闭">×</button><h2>开发验证</h2>
+  <p>这是一份学生自评，与通关独立。复制记录留存，刷新后清空。</p>
+  <form id="report">
+    <label>我打算让角色做到什么？<textarea required maxlength="500" rows="2" placeholder="触发条件和预期效果"></textarea></label>
+    <label>实际效果如何？<textarea required maxlength="500" rows="2" placeholder="记录按键、位置、现象或数值"></textarea></label>
+    <label>何时不该触发？旧技能是否正常？<textarea required maxlength="500" rows="2" placeholder="填写反例和复测结果"></textarea></label>
+    <button id="save">确认自测并生成记录</button>
+    <textarea id="output" hidden readonly rows="5" aria-label="验证记录"></textarea>
+  </form>
+</dialog>
+<script src="levels/gate.js"></script><script src="player/hero.js"></script>
+<script src="engine/game.js"></script><script src="engine/scene.js"></script>
+<script src="engine/ui.js"></script>
+</body></html>

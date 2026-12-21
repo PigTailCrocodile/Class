@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>Class · 规则自检</title>
+<style>body{background:#09161d;color:#f5dcaf;font:18px/1.8 system-ui;margin:6vw}li{color:#8eead4}.fail{color:#ff926e}a{color:white}</style>
+<a href="../index.html">← 返回试炼</a><h1>规则自检</h1><ol></ol>
+<script src="../levels/gate.js"></script><script src="../engine/game.js"></script>
+<script src="suite.js"></script><script>
+const checksList=window.checks||[];
+document.querySelector("h1").textContent=checksList.length ? "规则自检 · "+checksList.filter(t=>t.pass).length+" / "+checksList.length : "测试未加载，请检查文件";
+for(const t of checksList){
+  const item=document.createElement("li");
+  item.className=t.pass?"":"fail";
+  item.textContent=(t.pass?"✓ ":"✗ ")+t.name+(t.error?" · "+t.error:"");
+  document.querySelector("ol").append(item);
+}
+</script></html>

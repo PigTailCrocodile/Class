@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130" fill="#172645" stroke="#0b1832" stroke-linejoin="round" stroke-width="3">
+<!-- 月白剑士。脚部基线 y=115，剑尖向右 -->
+<path fill="#037c91" d="M66 55Q30 34 2 53L19 55 6 66Q28 56 48 68L19 86Q50 87 66 55Z"/>
+<path fill="#6dfcea" stroke="none" d="M68 57Q36 37 5 53Q22 50 40 55L25 58Q42 57 53 64Z"/>
+<path d="M55 87L45 115H61L72 94L82 115H98L86 83Z"/>
+<path fill="#edf9ff" d="M55 57L30 93L47 91L44 98L66 88L85 94L94 91L80 55Z"/>
+<path fill="#456188" d="M59 56L48 93L71 83L85 91L75 58Z"/>
+<path fill="#ffce79" d="M52 73L83 68L86 76L53 81Z"/>
+<path d="M51 33Q41 54 59 63L80 62Q97 61 95 37Z"/>
+<path stroke="#6fffee" stroke-linecap="round" d="M73 49V53M88 48V52"/>
+<path fill="#cce8fa" d="M43 47L27 44L44 35L29 32L50 25L43 12L62 18L79 5L77 17Q99 14 106 40L94 35L99 43L86 37L78 45L76 33L65 48L64 40L51 56Z"/>
+<path fill="white" stroke="none" d="M41 33L59 25L51 17L65 22L73 13L70 24Q88 14 101 35L89 30L83 35L80 26L62 37L65 28Z"/>
+<path fill="#1bd9c7" d="M49 54L75 62L90 57L84 68L69 71L48 63Z"/>
+<path fill="#c8fafe" d="M75 78L128 48L137 45L133 54L82 86Z"/>
+<path stroke="#37dccb" d="M82 83L130 52"/>
+<path stroke="#ffd17c" stroke-width="5" d="M72 73L85 91"/>
+<path d="M60 76L71 71L78 83L66 89Z"/>
+</svg>
